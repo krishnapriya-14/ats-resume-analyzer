@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>ATS Resume Analyzer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+</head>
+
+<body style="
+background: linear-gradient(
+135deg,
+#667eea 0%,
+#764ba2 100%
+);
+min-height:100vh;
+">
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0"
+     style="
+     border-radius:20px;
+     ">
+<div class="card-header text-white text-center"
+     style="
+     background: linear-gradient(
+     90deg,
+     #ff512f,
+     #dd2476
+     );
+     ">
+            <h1>🚀 ATS Resume Analyzer</h1>
+
+        </div>
+
+        <div class="card-body">
+
+            <form action="/analyze"
+                  method="post">
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+
+                        Resume
+
+                    </label>
+
+                    <textarea
+                            class="form-control"
+                            name="resume"
+                            rows="10"
+                            placeholder="Paste your resume here...">
+                    </textarea>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+
+                        Job Description
+
+                    </label>
+
+                    <textarea
+                            class="form-control"
+                            name="jobDescription"
+                            rows="10"
+                            placeholder="Paste job description here...">
+                    </textarea>
+
+                </div>
+
+                <div class="text-center">
+
+                    <button
+                            type="submit"
+class="btn btn-lg text-white"
+style="
+background: linear-gradient(
+90deg,
+#00c853,
+#64dd17
+);
+border:none;
+">
+                        Analyze Resume
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div
+      th:if="${result != null}"
+      class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            Analysis Results
+
+        </div>
+
+        <div class="card-body">
+
+            <h3>
+
+                Match Score
+                <div class="progress mt-3">
+
+    <div class="progress-bar
+                progress-bar-striped
+                progress-bar-animated"
+
+         role="progressbar"
+
+         th:style="'width:' +
+                   ${result.matchScore}
+                   + '%'"
+
+         th:text="${result.matchScore}
+                  + '%'">
+
+    </div>
+
+</div>
+
+                <span
+                        class="badge bg-success"
+                        th:text="${result.matchScore}">
+                </span> %
+
+            </h3>
+
+            <hr>
+
+            <h4 class="text-success">
+
+                ✅ Matched Skills
+
+            </h4>
+
+            <ul>
+
+                <li
+                        th:each="skill :
+                        ${result.matchedSkills}"
+                        th:text="${skill}">
+                </li>
+
+            </ul>
+
+            <hr>
+
+            <h4 class="text-danger">
+
+                ❌ Missing Skills
+
+            </h4>
+
+            <ul>
+
+                <li
+                        th:each="skill :
+                        ${result.missingSkills}"
+                        th:text="${skill}">
+                </li>
+
+            </ul>
+
+            <hr>
+
+            <h4 class="text-primary">
+
+                💡 Suggested Resume Improvements
+
+            </h4>
+
+            <ul>
+
+                <li
+                        th:each="s :
+                        ${result.suggestions}"
+                        th:text="${s}">
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
